@@ -1,0 +1,262 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 100px 4% 0;
+  overflow: hidden;
+}
+
+.hero-left {
+  grid-column: 1;
+  grid-row: 1;
+}
+.hero-left h1 {
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 0 24px;
+  color: #fff;
+}
+.hero-left p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 0 32px;
+}
+.order-btn {
+  display: inline-block;
+  padding: 14px 46px;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  color: #fff;
+  text-decoration: none;
+}
+.order-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.hero-cup {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: end;
+  width: min(130%, 60vh);
+  translate: 0 7.5%;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease;
+  pointer-events: none;
+}
+.hero-cup.active {
+  opacity: 1;
+  transform: translateY(0);
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-right {
+  grid-column: 3;
+  grid-row: 1;
+}
+.hero-right h2 {
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  margin: 0 0 16px;
+  color: #fff;
+}
+.hero-right p {
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+.thumbs {
+  display: flex;
+  gap: 12px;
+}
+.thumb {
+  flex: 1;
+  min-width: 0;
+  height: 120px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.thumb.active {
+  border: 2px solid var(--gold);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  .hero-left,
+  .hero-cup,
+  .hero-right {
+    grid-column: 1;
+  }
+  .hero-cup {
+    grid-row: 2;
+    width: 80%;
+    translate: 0;
+  }
+  .hero-right {
+    grid-row: 3;
+  }
+  .hero-left p {
+    margin-inline: auto;
+  }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.watermark {
+  position: absolute;
+  z-index: -1;
+  top: 16%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: Prata, serif;
+  font-size: 13vw;
+  color: rgba(255, 255, 255, 0.07);
+  animation: fade 0.8s ease;
+}
+
+.hero-text {
+  animation: textUp 0.6s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes textUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a3426;
+}
+@property --base {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #140d09;
+}
+
+.hero {
+  background: radial-gradient(circle at 50% 45%, var(--glow), var(--base) 70%);
+  transition:
+    --glow 0.8s ease,
+    --base 0.8s ease;
+}
+
+.watermark.in {
+  animation: slideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.watermark.out {
+  animation: slideOut 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  scale: 1.15;
+  transition:
+    opacity 0.8s ease,
+    scale 0.8s ease,
+    filter 0.8s ease;
+  animation: float 6s ease-in-out infinite alternate;
+}
+.particles.active {
+  opacity: 1;
+  scale: 1;
+  filter: brightness(1) saturate(1) blur(1.5px);
+}
+
+@keyframes float {
+  from {
+    translate: 0 -10px;
+  }
+  to {
+    translate: 0 10px;
+  }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.55)
+  );
+}
