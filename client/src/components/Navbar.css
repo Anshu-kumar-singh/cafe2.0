@@ -1,0 +1,13 @@
+.navbar { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 24px 6%; }
+.logo { font-family: Prata, serif; font-size: 2rem; color: var(--cream); text-decoration: none; }
+.links { display: flex; gap: 60px; }
+.links a { color: var(--muted); text-decoration: none; }
+.links a:hover, .links a.active { color: #fff; }
+.links a.active { font-weight: 600; }
+.toggle { display: none; background: none; border: 0; color: var(--cream); font-size: 1.6rem; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .toggle { display: block; }
+  .links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 20px; padding: 24px 6%; background: var(--bg); }
+  .links.open { display: flex; }
+}
