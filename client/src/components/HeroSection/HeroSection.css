@@ -42,7 +42,7 @@
   justify-self: center;
   align-self: end;
   width: min(130%, 60vh);
-  translate: 0 7.5%;
+  translate: 0 -5%;
   opacity: 0;
   transform: translateY(100%);
   transition:
@@ -181,7 +181,6 @@
 }
 
 .hero {
-  background: radial-gradient(circle at 50% 45%, var(--glow), var(--base) 70%);
   transition:
     --glow 0.8s ease,
     --base 0.8s ease;
@@ -252,11 +251,12 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.55),
-    rgba(0, 0, 0, 0.15) 50%,
-    rgba(0, 0, 0, 0.55)
-  );
+  background:
+    linear-gradient(transparent calc(100% - 140px), var(--base)),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.15) 50%,
+      rgba(0, 0, 0, 0.55)
+    );
 }

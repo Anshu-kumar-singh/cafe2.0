@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import latte from "../../assets/latte.png";
 import mocha from "../../assets/mocha.png";
 import matcha from "../../assets/matcha.png";
@@ -57,6 +56,12 @@ export default function HeroSection() {
   const [selected, setSelected] = useState(drinks[0]);
   const [previous, setPrevious] = useState(null);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--glow", selected.glow);
+    root.style.setProperty("--base", selected.base);
+  }, [selected]);
+
   const choose = (drink) => {
     if (drink.name === selected.name) return;
     setPrevious(selected);
@@ -64,11 +69,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section
-      id="home"
-      className="hero"
-      style={{ "--glow": selected.glow, "--base": selected.base }}
-    >
+    <section id="home" className="hero">
       {previous && (
         <span
           key={`out-${previous.name}`}

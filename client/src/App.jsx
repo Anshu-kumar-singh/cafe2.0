@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar/Navbar";
 import HeroSection from "./components/HeroSection/HeroSection";
 import MenuSection from "./components/MenuSection/MenuSection";
+import "./theme.css";
 
 export default function App() {
   return (
