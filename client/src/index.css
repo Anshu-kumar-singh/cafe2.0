@@ -1,12 +1,42 @@
 @import url("https://fonts.googleapis.com/css2?family=Prata&family=Jost:wght@400;600&display=swap");
 
 :root {
-  --bg: #1A110D;
-  --cream: #F5EFE6;
-  --muted: #BFB3AA;
-  --gold: #B8925A;
+  --bg: #1a110d;
+  --cream: #f5efe6;
+  --muted: #bfb3aa;
+  --gold: #b8925a;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--cream); font-family: Jost, sans-serif; }
-h1, h2, h3 { font-family: Prata, serif; font-weight: 400; }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Jost, sans-serif;
+}
+h1,
+h2,
+h3 {
+  font-family: Prata, serif;
+  font-weight: 400;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+#home,
+#menu,
+#shop,
+#contact {
+  scroll-margin-top: 90px;
+}
+
+.placeholder-section {
+  min-height: 100vh;
+  padding: 140px 6%;
+}

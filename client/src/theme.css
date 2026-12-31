@@ -1,0 +1,58 @@
+/* Registering the variables lets the browser animate the colors */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a3426; /* Latte */
+}
+
+@property --base {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #140d09;
+}
+
+:root {
+  transition:
+    --glow 0.8s ease,
+    --base 0.8s ease;
+}
+
+body {
+  background: var(--base);
+}
+
+/* Starts and ends on --base, so there's no visible line between sections */
+section.menu-section {
+  background: linear-gradient(
+    to bottom,
+    var(--base) 0,
+    color-mix(in srgb, var(--glow) 35%, var(--base)) 35%,
+    var(--base) 100%
+  );
+}
+
+section.placeholder-section {
+  background: var(--base);
+  color: #fff;
+}
+
+.menu-section .menu-glow {
+  background: var(--glow);
+}
+
+/* A lighter version of the theme color for selected filters */
+.menu-section .category-filters button.active,
+.menu-section .type-filters button.active,
+.menu-section .country-filters button.active {
+  background: color-mix(in srgb, var(--glow) 45%, white);
+  border-color: transparent;
+  color: var(--base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition:
+      transform 0.6s ease,
+      opacity 0.6s ease;
+  }
+}
