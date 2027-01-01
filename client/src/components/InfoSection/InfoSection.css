@@ -1,0 +1,11 @@
+.info { display: grid; align-content: center; width: 100%; min-height: 30vh; box-sizing: border-box; padding: 32px 8%; background: #000; text-align: left; }
+.info-content { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.info h2 { margin: 0 0 24px; }
+.info p { margin: 0 0 14px; color: var(--muted, #BFB3AA); }
+.info a { display: flex; align-items: center; gap: 12px; width: fit-content; margin-bottom: 18px; color: #fff; text-decoration: none; }
+.info a svg { font-size: 1.4rem; }
+.info a:hover { color: var(--gold, #B8925A); }
+
+@media (max-width: 800px) {
+  .info-content { grid-template-columns: 1fr; }
+}

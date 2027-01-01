@@ -4,9 +4,9 @@ import Booking from "../models/Booking.js";
 const router = Router();
 
 router.post("/", async (req, res) => {
-  const { name, phone, date, time, guests } = req.body ?? {};
+  const { name, contact, date, time, guests, notes } = req.body ?? {};
   try {
-    const booking = await Booking.create({ name, phone, date, time, guests });
+    const booking = await Booking.create({ name, contact, date, time, guests, notes });
     res.status(201).json({ id: booking._id });
   } catch (err) {
     if (err.name !== "ValidationError") throw err;

@@ -1,4 +1,19 @@
-.book { text-align: center; }
-.book form { display: grid; gap: 14px; max-width: 420px; margin: 32px auto; }
-.book input, .book button { padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font: inherit; color-scheme: dark; }
-.book button { background: var(--gold); color: var(--bg); cursor: pointer; }
+.book-card { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; max-width: 1200px; margin: 0 auto; padding: 56px; text-align: left; border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; background: rgba(255,255,255,0.03); }
+.eyebrow { color: var(--gold, #B8925A); letter-spacing: 3px; font-size: 0.85rem; }
+.book-info p { color: var(--muted, #BFB3AA); line-height: 1.6; }
+.details { margin-top: 24px; padding: 8px 20px; border-radius: 16px; background: rgba(255,255,255,0.05); }
+.details p { display: flex; justify-content: space-between; gap: 12px; }
+.details strong { color: var(--gold, #B8925A); }
+.book form, .book form label { display: flex; flex-direction: column; gap: 8px; }
+.book form { gap: 20px; }
+.row { display: grid; gap: 16px; }
+.two { grid-template-columns: 1fr 1fr; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.book input, .book select, .book textarea { width: 100%; box-sizing: border-box; padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #fff; font: inherit; color-scheme: dark; }
+.book option { background: #1A110D; }
+.book button { padding: 18px; border: 0; border-radius: 12px; background: var(--gold, #B8925A); color: #1A110D; font: inherit; font-weight: 600; cursor: pointer; }
+
+@media (max-width: 800px) {
+  .book-card, .two, .three { grid-template-columns: 1fr; }
+  .book-card { padding: 24px; gap: 24px; }
+}
