@@ -6,8 +6,8 @@ const BRAND = "Glace";
 const links = [
   { href: "#home", label: "Home" },
   { href: "#menu", label: "Menu" },
-  { href: "#shop", label: "Shop" },
-  { href: "#contact", label: "Contact" },
+  { href: "#book", label: "Book Your Seat" },
+  { href: "#info", label: "Info" },
 ];
 
 export default function Navbar() {
