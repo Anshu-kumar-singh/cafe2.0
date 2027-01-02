@@ -23,7 +23,9 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <a href="#home" className="logo">{BRAND}</a>
+      <a href="#home" className="logo">
+        {BRAND}
+      </a>
 
       <button
         className="toggle"
@@ -36,12 +38,14 @@ export default function Navbar() {
 
       <nav className={open ? "links open" : "links"}>
         {links.map(({ href, label }) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>
+          <a key={href} href={href} onClick={(e) => smoothScroll(e, href)}>
             {label}
           </a>
         ))}
         {user ? (
-          <button className="logout" onClick={logout}>Logout</button>
+          <button className="logout" onClick={logout}>
+            Logout
+          </button>
         ) : (
           <Link to="/login">Login</Link>
         )}

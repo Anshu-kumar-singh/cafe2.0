@@ -7,9 +7,10 @@ import menuRoutes from "./routes/menu.js";
 import orderRoutes from "./routes/orders.js";
 import bookingRoutes from "./routes/bookings.js";
 
-if (process.env.NODE_ENV !== "production") {
-  dns.setServers(["8.8.8.8", "1.1.1.1"]);
-}
+// import dns from "node:dns";
+// if (process.env.NODE_ENV !== "production") {
+//   dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// }
 
 const app = express();
 app.use(cors());

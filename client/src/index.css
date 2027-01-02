@@ -26,14 +26,14 @@ h3 {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 5px;
 }
 
 #home,
 #menu,
 #shop,
 #contact {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 5px;
 }
 
 .placeholder-section {

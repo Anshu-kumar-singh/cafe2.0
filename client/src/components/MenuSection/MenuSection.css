@@ -80,7 +80,7 @@
 
 .category-filters,
 .type-filters,
-.country-filters {
+.cuisine-filters {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -90,7 +90,7 @@
 
 .category-filters button,
 .type-filters button,
-.country-filters button {
+.cuisine-filters button {
   cursor: pointer;
   font-family: inherit;
   transition: 0.3s ease;
@@ -133,12 +133,12 @@
   border-color: var(--gold);
 }
 
-.country-filters {
+.cuisine-filters {
   margin-top: 18px;
   gap: 9px;
 }
 
-.country-filters button {
+.cuisine-filters button {
   background: #211711;
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #c7b9ad;
@@ -147,8 +147,8 @@
   font-size: 12px;
 }
 
-.country-filters button:hover,
-.country-filters button.active {
+.cuisine-filters button:hover,
+.cuisine-filters button.active {
   background: var(--gold);
   color: #170f09;
   border-color: var(--gold);
@@ -226,7 +226,7 @@
 }
 
 .food-badge,
-.country-badge,
+.cuisine-badge,
 .image-number {
   position: absolute;
   z-index: 1;
@@ -261,7 +261,7 @@
   background: #a34339;
 }
 
-.country-badge {
+.cuisine-badge {
   top: 15px;
   right: 15px;
   border-radius: 20px;
