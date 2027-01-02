@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 const BRAND = "Glace";
@@ -12,12 +13,17 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const user = localStorage.getItem("user");
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.reload();
+  };
 
   return (
     <header className="navbar">
-      <a href="#home" className="logo">
-        {BRAND}
-      </a>
+      <a href="#home" className="logo">{BRAND}</a>
 
       <button
         className="toggle"
@@ -34,6 +40,11 @@ export default function Navbar() {
             {label}
           </a>
         ))}
+        {user ? (
+          <button className="logout" onClick={logout}>Logout</button>
+        ) : (
+          <Link to="/login">Login</Link>
+        )}
       </nav>
     </header>
   );
